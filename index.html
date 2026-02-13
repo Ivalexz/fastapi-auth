@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Save Name Web</title>
+</head>
+<body>
+    <h2>Register Form</h2>
+    <h3>Enter your name: </h3>
+    <input id = "nameInput" placeholder="Enter your name">
+    <h3>Enter your password: </h3>
+    <input id = "passInput" placeholder="Enter your password">
+    <h3>Enter your age: </h3>
+    <input id="ageInput" type="number" placeholder="Enter your age">
+    <h3>Enter your email: </h3>
+    <input id = "emailInput" placeholder="Enter your email">
+
+    <button onclick="registerUser()">Register</button>
+    <button onclick="window.location.href='login.html'">Login</button>
+    <pre id ="output"></pre>
+
+    <script>
+       async function registerUser()
+        {
+        const userName = nameInput.value.trim();
+        const userPass = passInput.value.trim();
+        const userAge = ageInput.value.trim();
+        const userEmail = emailInput.value.trim();
+
+        if (!userName || !userPass || !userAge || !userEmail) {
+            output.textContent = "Fill in all fields!";
+            return;
+        }
+        if (userPass.length < 8) {
+            output.textContent = "Password must be at least 8 characters!";
+            return;
+        }
+        if (userAge < 0) {
+            output.textContent = "Please enter a valid age!";
+            return;
+        }
+
+        const result = await fetch(`http://127.0.0.1:8002/register?name=${userName}&password=${userPass}&age=${userAge}&email=${userEmail}`, {method: "POST"});
+        const data = await result.json();
+        output.textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>

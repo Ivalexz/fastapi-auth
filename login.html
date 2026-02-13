@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login User</title>
+</head>
+<body>
+    <h2>Login Form</h2>
+    <h3>Enter your name: </h3>
+    <input id = "nameInput" placeholder="Enter your name">
+    <h3>Enter your password: </h3>
+    <input id = "passInput" placeholder="Enter your password">
+
+    <button onclick="loginUser()">Login</button>
+    <button onclick="window.location.href='index.html'">Don`t have an account?</button>
+    <pre id ="output"></pre>
+
+    <script>
+       async function loginUser()
+        {
+        const userName = nameInput.value.trim();
+        const userPass = passInput.value.trim();
+
+        if (!userName || !userPass) {
+            output.textContent = "Fill in all fields!";
+            return;
+        }
+
+        const result = await fetch(`http://127.0.0.1:8002/login?name=${userName}&password=${userPass}`, {method: "POST"});
+        const data = await result.json();
+        output.textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+
+</body>
+</html>

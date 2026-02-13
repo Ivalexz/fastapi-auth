@@ -1,0 +1,1 @@
+{"name": "ivan", "password": "$argon2id$v=19$m=65536,t=3,p=4$PMcYgxAi5FwLoXQOAeC8dw$xBgYJOaJww4dtnmj1TQGKoQBJp8mIITtlIwcHa97PZQ", "email": "ivan", "age": 20}
